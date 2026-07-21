@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import ScrollTrigger from 'gsap/ScrollTrigger';
 import { Heart, Sparkles, Star, Music, Smile } from 'lucide-react';
+import { galleryData } from '../data/galleryData';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -164,7 +165,7 @@ const RoomFive = () => {
           <h3 className="r5-title text-sm font-body uppercase tracking-[0.2em] text-surface mb-4 flex items-center justify-center gap-2 drop-shadow-sm">
              <Heart size={14} fill="currentColor" /> Room 05
           </h3>
-          <h2 className="r5-title text-4xl md:text-6xl font-heading text-surface mb-16 font-bold drop-shadow-lg">The Confession</h2>
+          <h2 className="r5-title text-4xl md:text-6xl font-heading text-surface mb-16 font-bold drop-shadow-lg">{galleryData.roomFiveTitle}</h2>
           
           <div className="masterpiece-box w-full max-w-lg aspect-[4/3] md:aspect-video mx-auto bg-surface p-2 md:p-4 relative shadow-[0_0_60px_rgba(255,105,180,0.5)] transition-transform duration-500 hover:scale-[1.02] rounded-3xl border border-primary-pink/40">
              
@@ -177,15 +178,15 @@ const RoomFive = () => {
                  <Heart size={40} className="text-accent mb-4 animate-bounce" fill="currentColor" />
                  
                  <h4 className="font-heading text-3xl md:text-4xl text-accent mb-6 font-bold">
-                   Wawa...
+                   {galleryData.confessionName}
                  </h4>
                  
                  <h4 className="font-heading text-2xl md:text-3xl text-text-main mb-6 font-bold">
-                   I really like you.
+                   {galleryData.confessionText1}
                  </h4>
                  
                  <p className="font-heading text-xl md:text-2xl text-accent italic font-semibold">
-                   Would you be my girlfriend?
+                   {galleryData.confessionText2}
                  </p>
                </div>
              </div>

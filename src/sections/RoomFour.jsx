@@ -2,6 +2,7 @@ import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import ScrollTrigger from 'gsap/ScrollTrigger';
 import { Heart, Sparkles, Star, Feather, Flower2 } from 'lucide-react';
+import { galleryData } from '../data/galleryData';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -80,23 +81,20 @@ const RoomFour = () => {
           <div className="absolute top-0 bottom-0 left-4 md:left-8 border-l-2 border-dashed border-accent/30"></div>
           
           <h2 className="text-2xl md:text-3xl font-heading text-accent mb-12 text-left pl-6 md:pl-10 font-bold flex items-center gap-3">
-             <Heart size={24} fill="currentColor" className="text-accent" /> A Digital Sketchbook
+             <Heart size={24} fill="currentColor" className="text-accent" /> {galleryData.roomFourTitle}
           </h2>
           
           <div className="letter-content font-heading text-lg md:text-xl leading-relaxed md:leading-loose text-text-main text-left pl-6 md:pl-10 space-y-6">
-            <p className="font-bold text-accent">Dear Wawa,</p>
-            <p>You came into my life unexpectedly at a time when I had almost lost my trust in love. It was one of the lowest points in my life, where I believed I would never open my heart again.</p>
-            <p>Then I met you.</p>
-            <p>Without even realizing it, you gave me a reason to become a better person. You made me want to grow, to improve myself, and to become a better man than I was yesterday.</p>
-            <p>You always tell me that I'm special, but honestly, I still see myself as just an ordinary guy. Yet somehow, whenever I'm with you, you make me feel like I can be someone better. Someone stronger. Someone worth believing in.</p>
-            <p>For that, I'll always be grateful.</p>
-            <p className="font-bold">Today, this ordinary guy wants to tell you something I've been keeping in my heart.</p>
-            <p className="text-2xl text-accent font-bold">I like you, Wawa.</p>
-            <p className="text-accent italic">More than just a friend.</p>
-            <p>I'm not asking you to answer me today, and I don't want you to feel pressured. Take all the time you need. I simply wanted to be honest about how I feel.</p>
-            <p>No matter what your answer may be, thank you for coming into my life and reminding me that there are still beautiful people in this world.</p>
-            <p>And if one day you choose to walk beside me, I promise I'll treasure every step of our journey together.</p>
-            <p className="italic text-secondary-text mt-8">— From an ordinary guy who found something extraordinary in you.</p>
+            <p className="font-bold text-accent">{galleryData.letterSalutation}</p>
+            {galleryData.letterParagraphs.map((text, idx) => (
+              <p key={idx}>{text}</p>
+            ))}
+            <p className="text-2xl text-accent font-bold">{galleryData.letterHighlightBold}</p>
+            <p className="text-accent italic">{galleryData.letterHighlightItalic}</p>
+            {galleryData.letterEndingParagraphs.map((text, idx) => (
+              <p key={idx}>{text}</p>
+            ))}
+            <p className="italic text-secondary-text mt-8">{galleryData.letterSignOff}</p>
           </div>
         </div>
       </div>

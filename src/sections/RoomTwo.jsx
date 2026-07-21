@@ -4,6 +4,7 @@ import ScrollTrigger from 'gsap/ScrollTrigger';
 import { Music, Play, Pause, Disc, Heart, Sparkles, Star } from 'lucide-react';
 import song2 from '../assets/song2.mp3';
 import picLabel from '../assets/pic4.png'; 
+import { galleryData } from '../data/galleryData';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -155,11 +156,11 @@ const RoomTwo = () => {
              <Music size={14} /> Room 02
           </h3>
           <h2 className="playlist-text text-4xl md:text-6xl font-heading text-text-main mb-6 relative inline-block">
-             <span className="relative z-10 font-bold">The Soundtrack</span>
+             <span className="relative z-10 font-bold">{galleryData.roomTwoTitle}</span>
              <span className="absolute -bottom-2 left-0 w-1/3 h-3 bg-primary-pink/50 -z-10 rounded-full"></span>
           </h2>
           <p className="playlist-text text-secondary-text leading-relaxed font-body text-lg mb-10 max-w-lg mx-auto md:mx-0">
-            There are melodies that, when heard, seem to stop time entirely. This song never fails to remind me of you.
+            {galleryData.roomTwoText}
           </p>
 
           <div className="playlist-text bg-white/60 backdrop-blur-md p-6 md:p-8 rounded-3xl border border-primary-pink/30 shadow-[0_10px_40px_rgba(255,182,193,0.4)] w-full max-w-md mx-auto md:mx-0 relative group">

@@ -3,6 +3,7 @@ import gsap from 'gsap';
 import ScrollTrigger from 'gsap/ScrollTrigger';
 import mainImage from '../assets/image.png';
 import { Palette, PencilLine, Heart, Sparkles, Star } from 'lucide-react';
+import { galleryData } from '../data/galleryData';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -95,12 +96,11 @@ const RoomOne = () => {
             <Heart size={14} className="text-accent" fill="currentColor" /> Room 01
           </h3>
           <h2 className="reveal-text text-4xl md:text-6xl font-heading text-text-main mb-6 relative">
-            <span className="relative z-10 font-bold">The First Sketch</span>
+            <span className="relative z-10 font-bold">{galleryData.roomOneTitle}</span>
             <span className="absolute -bottom-2 left-0 w-1/3 h-2 bg-primary-pink -z-10 rounded-full"></span>
           </h2>
           <p className="reveal-text text-secondary-text text-lg leading-relaxed font-body">
-            Every masterpiece begins with a single line. A rough idea, a sudden inspiration. 
-            This is where our story began simple, quiet, yet filled with endless potential.
+            {galleryData.roomOneText}
           </p>
         </div>
       </div>

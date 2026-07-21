@@ -14,6 +14,7 @@ import pic8 from '../assets/pic8.png';
 import pic9 from '../assets/pic9.png';
 import pic10 from '../assets/pic10.png';
 import pic11 from '../assets/pic11.png';
+import { galleryData } from '../data/galleryData';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -98,7 +99,7 @@ const RoomThree = () => {
             <span className="absolute bottom-0 left-0 w-full h-3 bg-primary-pink/50 -z-10 rounded-full"></span>
           </h2>
           <p className="text-secondary-text font-body italic text-sm md:text-base max-w-xl mx-auto font-semibold">
-            "Your smile lights up the darkest rooms, and every moment feels like poetry."
+            {galleryData.roomThreeQuote1}
           </p>
         </div>
         
@@ -140,7 +141,7 @@ const RoomThree = () => {
                <h4 className="text-lg md:text-2xl font-heading text-accent italic leading-relaxed font-bold drop-shadow-sm z-10 relative">
                  <Heart size={20} fill="currentColor" className="inline-block mb-2 text-accent" />
                  <br />
-                 "You are my favorite thought."
+                 {galleryData.roomThreeQuote2}
                </h4>
             </div>
 

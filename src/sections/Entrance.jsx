@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Sparkles, Star, Heart, Flower2, Music, Smile } from 'lucide-react';
+import { galleryData } from '../data/galleryData';
 
 const Entrance = () => {
   // Helper for generating random float animations
@@ -23,7 +24,7 @@ const Entrance = () => {
       
       {/* Watermark text */}
       <div className="absolute inset-0 flex items-center justify-center pointer-events-none opacity-[0.04]">
-        <h1 className="text-[25vw] md:text-[20vw] font-heading font-bold text-accent">WAWA</h1>
+        <h1 className="text-[25vw] md:text-[20vw] font-heading font-bold text-accent">{galleryData.watermarkText}</h1>
       </div>
 
       {/* Floating Cute Arts (Pink) */}
@@ -62,9 +63,9 @@ const Entrance = () => {
         animate={{ opacity: 1, scale: 1 }}
         transition={{ delay: 1.5, duration: 1.5, ease: "easeOut" }}
       >
-        <h2 className="text-5xl md:text-7xl text-accent mb-6 font-heading font-bold drop-shadow-sm">The Gallery</h2>
+        <h2 className="text-5xl md:text-7xl text-accent mb-6 font-heading font-bold drop-shadow-sm">{galleryData.entranceTitle}</h2>
         <p className="text-text-main font-body tracking-[0.3em] uppercase text-xs md:text-sm leading-relaxed font-semibold">
-          An exhibition of unspoken thoughts.
+          {galleryData.entranceSubtitle}
         </p>
       </motion.div>
       
