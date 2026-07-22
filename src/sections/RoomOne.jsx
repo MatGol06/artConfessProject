@@ -1,14 +1,16 @@
 import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import ScrollTrigger from 'gsap/ScrollTrigger';
-import mainImage from '../assets/image.png';
+import fallbackImage from '../assets/image.png';
 import { Palette, PencilLine, Heart, Sparkles, Star } from 'lucide-react';
-import { galleryData } from '../data/galleryData';
+import { useGalleryContext } from '../context/GalleryContext';
 
 gsap.registerPlugin(ScrollTrigger);
 
 const RoomOne = () => {
+  const { gallery } = useGalleryContext();
   const containerRef = useRef(null);
+  const displayImage = gallery.room_one_image_url || fallbackImage;
 
   useEffect(() => {
     let ctx = gsap.context(() => {
@@ -84,8 +86,8 @@ const RoomOne = () => {
           <div className="w-full border border-primary-pink/30 rounded-md flex items-center justify-center bg-background/80 relative overflow-hidden group p-2">
             <div className="relative w-full flex items-center justify-center">
               <img 
-                src={mainImage} 
-                alt="The First Sketch"
+                src={displayImage} 
+                alt={gallery.room_one_title || 'The First Sketch'}
                 className="w-full h-auto object-contain rounded-sm group-hover:scale-105 transition-transform duration-700"
               />
             </div>
@@ -96,11 +98,11 @@ const RoomOne = () => {
             <Heart size={14} className="text-accent" fill="currentColor" /> Room 01
           </h3>
           <h2 className="reveal-text text-4xl md:text-6xl font-heading text-text-main mb-6 relative">
-            <span className="relative z-10 font-bold">{galleryData.roomOneTitle}</span>
+            <span className="relative z-10 font-bold">{gallery.room_one_title}</span>
             <span className="absolute -bottom-2 left-0 w-1/3 h-2 bg-primary-pink -z-10 rounded-full"></span>
           </h2>
           <p className="reveal-text text-secondary-text text-lg leading-relaxed font-body">
-            {galleryData.roomOneText}
+            {gallery.room_one_text}
           </p>
         </div>
       </div>

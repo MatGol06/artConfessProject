@@ -2,11 +2,12 @@ import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import ScrollTrigger from 'gsap/ScrollTrigger';
 import { Heart, Sparkles, Star, Feather, Flower2 } from 'lucide-react';
-import { galleryData } from '../data/galleryData';
+import { useGalleryContext } from '../context/GalleryContext';
 
 gsap.registerPlugin(ScrollTrigger);
 
 const RoomFour = () => {
+  const { gallery } = useGalleryContext();
   const containerRef = useRef(null);
 
   useEffect(() => {
@@ -81,20 +82,26 @@ const RoomFour = () => {
           <div className="absolute top-0 bottom-0 left-4 md:left-8 border-l-2 border-dashed border-accent/30"></div>
           
           <h2 className="text-2xl md:text-3xl font-heading text-accent mb-12 text-left pl-6 md:pl-10 font-bold flex items-center gap-3">
-             <Heart size={24} fill="currentColor" className="text-accent" /> {galleryData.roomFourTitle}
+             <Heart size={24} fill="currentColor" className="text-accent" /> {gallery.room_four_title}
           </h2>
           
           <div className="letter-content font-heading text-lg md:text-xl leading-relaxed md:leading-loose text-text-main text-left pl-6 md:pl-10 space-y-6">
-            <p className="font-bold text-accent">{galleryData.letterSalutation}</p>
-            {galleryData.letterParagraphs.map((text, idx) => (
-              <p key={idx}>{text}</p>
+            <p className="font-bold text-accent">{gallery.letter_salutation}</p>
+            {(gallery.letter_body || '').split('\n\n').filter(Boolean).map((para, idx) => (
+              <p key={idx}>{para}</p>
             ))}
-            <p className="text-2xl text-accent font-bold">{galleryData.letterHighlightBold}</p>
-            <p className="text-accent italic">{galleryData.letterHighlightItalic}</p>
-            {galleryData.letterEndingParagraphs.map((text, idx) => (
-              <p key={idx}>{text}</p>
+            {gallery.letter_highlight_bold && (
+              <p className="text-2xl text-accent font-bold">{gallery.letter_highlight_bold}</p>
+            )}
+            {gallery.letter_highlight_italic && (
+              <p className="text-accent italic">{gallery.letter_highlight_italic}</p>
+            )}
+            {(gallery.letter_ending || '').split('\n\n').filter(Boolean).map((para, idx) => (
+              <p key={idx}>{para}</p>
             ))}
-            <p className="italic text-secondary-text mt-8">{galleryData.letterSignOff}</p>
+            {gallery.letter_sign_off && (
+              <p className="italic text-secondary-text mt-8">{gallery.letter_sign_off}</p>
+            )}
           </div>
         </div>
       </div>

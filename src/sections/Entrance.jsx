@@ -1,9 +1,10 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Sparkles, Star, Heart, Flower2, Music, Smile } from 'lucide-react';
-import { galleryData } from '../data/galleryData';
+import { useGalleryContext } from '../context/GalleryContext';
 
 const Entrance = () => {
+  const { gallery } = useGalleryContext();
   // Helper for generating random float animations
   const floatAnim = (yDist, duration) => ({
     y: [0, -yDist, 0],
@@ -24,7 +25,7 @@ const Entrance = () => {
       
       {/* Watermark text */}
       <div className="absolute inset-0 flex items-center justify-center pointer-events-none opacity-[0.04]">
-        <h1 className="text-[25vw] md:text-[20vw] font-heading font-bold text-accent">{galleryData.watermarkText}</h1>
+        <h1 className="text-[25vw] md:text-[20vw] font-heading font-bold text-accent">{gallery.watermark_text}</h1>
       </div>
 
       {/* Floating Cute Arts (Pink) */}
@@ -63,9 +64,11 @@ const Entrance = () => {
         animate={{ opacity: 1, scale: 1 }}
         transition={{ delay: 1.5, duration: 1.5, ease: "easeOut" }}
       >
-        <h2 className="text-5xl md:text-7xl text-accent mb-6 font-heading font-bold drop-shadow-sm">{galleryData.entranceTitle}</h2>
+        <h2 className="text-5xl md:text-7xl text-accent mb-6 font-heading font-bold drop-shadow-sm">
+          The Gallery of <span className="text-text-main">{gallery.receiver_name}</span>
+        </h2>
         <p className="text-text-main font-body tracking-[0.3em] uppercase text-xs md:text-sm leading-relaxed font-semibold">
-          {galleryData.entranceSubtitle}
+          An exhibition of unspoken thoughts.
         </p>
       </motion.div>
       

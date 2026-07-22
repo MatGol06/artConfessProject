@@ -14,12 +14,17 @@ import pic8 from '../assets/pic8.png';
 import pic9 from '../assets/pic9.png';
 import pic10 from '../assets/pic10.png';
 import pic11 from '../assets/pic11.png';
-import { galleryData } from '../data/galleryData';
+import { useGalleryContext } from '../context/GalleryContext';
 
 gsap.registerPlugin(ScrollTrigger);
 
 const RoomThree = () => {
+  const { gallery } = useGalleryContext();
   const containerRef = useRef(null);
+  // Use uploaded images if available, else fallback to static assets
+  const memImg1 = gallery.room_three_image1_url || pic1;
+  const memImg2 = gallery.room_three_image2_url || pic2;
+  const memImg3 = gallery.room_three_image3_url || pic3;
 
   useEffect(() => {
     let ctx = gsap.context(() => {
@@ -99,7 +104,7 @@ const RoomThree = () => {
             <span className="absolute bottom-0 left-0 w-full h-3 bg-primary-pink/50 -z-10 rounded-full"></span>
           </h2>
           <p className="text-secondary-text font-body italic text-sm md:text-base max-w-xl mx-auto font-semibold">
-            {galleryData.roomThreeQuote1}
+            {gallery.room_three_quote1 || '"Every masterpiece begins with a moment of inspiration."'}
           </p>
         </div>
         
@@ -109,7 +114,7 @@ const RoomThree = () => {
           {/* Column 1 */}
           <div className="flex flex-col gap-6 md:gap-12 mt-8 md:mt-24">
             <div className="memory-box p-2 md:p-3 bg-surface/80 backdrop-blur-sm shadow-[0_0_20px_rgba(255,182,193,0.3)] border border-primary-pink/30 rotate-[-2deg] transition-transform hover:rotate-0 hover:scale-105 hover:z-20 duration-500 relative rounded-md">
-              <img src={pic1} alt="Memory 1" className="w-full h-auto object-cover rounded-sm" />
+              <img src={memImg1} alt="Memory 1" className="w-full h-auto object-cover rounded-sm" />
             </div>
             <div className="memory-box p-2 md:p-3 bg-surface/80 backdrop-blur-sm shadow-[0_0_20px_rgba(255,182,193,0.3)] border border-primary-pink/30 rotate-[3deg] transition-transform hover:rotate-0 hover:scale-105 hover:z-20 duration-500 relative rounded-md">
               <img src={pic4} alt="Memory 4" className="w-full h-auto object-cover rounded-sm" />
@@ -141,12 +146,12 @@ const RoomThree = () => {
                <h4 className="text-lg md:text-2xl font-heading text-accent italic leading-relaxed font-bold drop-shadow-sm z-10 relative">
                  <Heart size={20} fill="currentColor" className="inline-block mb-2 text-accent" />
                  <br />
-                 {galleryData.roomThreeQuote2}
+                 {gallery.room_three_quote2 || '"You are my favorite thought."'}
                </h4>
             </div>
 
             <div className="memory-box p-2 md:p-3 bg-surface/80 backdrop-blur-sm shadow-[0_0_20px_rgba(255,182,193,0.3)] border border-primary-pink/30 rotate-[-2deg] transition-transform hover:rotate-0 hover:scale-105 hover:z-20 duration-500 relative rounded-md">
-              <img src={pic5} alt="Memory 5" className="w-full h-auto object-cover rounded-sm" />
+              <img src={memImg2} alt="Memory 2" className="w-full h-auto object-cover rounded-sm" />
             </div>
             <div className="memory-box p-2 md:p-3 bg-surface/80 backdrop-blur-sm shadow-[0_0_20px_rgba(255,182,193,0.3)] border border-primary-pink/30 rotate-[3deg] transition-transform hover:rotate-0 hover:scale-105 hover:z-20 duration-500 relative rounded-md">
               <img src={pic9} alt="Memory 9" className="w-full h-auto object-cover rounded-sm" />
@@ -164,7 +169,7 @@ const RoomThree = () => {
           {/* Column 3 (Desktop only) */}
           <div className="hidden md:flex flex-col gap-6 md:gap-12 mt-32">
             <div className="memory-box p-2 md:p-3 bg-surface/80 backdrop-blur-sm shadow-[0_0_20px_rgba(255,182,193,0.3)] border border-primary-pink/30 rotate-[-3deg] transition-transform hover:rotate-0 hover:scale-105 hover:z-20 duration-500 relative rounded-md">
-              <img src={pic3} alt="Memory 3" className="w-full h-auto object-cover rounded-sm" />
+              <img src={memImg3} alt="Memory 3" className="w-full h-auto object-cover rounded-sm" />
             </div>
             <div className="memory-box p-2 md:p-3 bg-surface/80 backdrop-blur-sm shadow-[0_0_20px_rgba(255,182,193,0.3)] border border-primary-pink/30 rotate-[4deg] transition-transform hover:rotate-0 hover:scale-105 hover:z-20 duration-500 relative rounded-md">
               <img src={pic6} alt="Memory 6" className="w-full h-auto object-cover rounded-sm" />

@@ -2,16 +2,26 @@ import React, { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import ScrollTrigger from 'gsap/ScrollTrigger';
 import { Music, Play, Pause, Disc, Heart, Sparkles, Star } from 'lucide-react';
-import song2 from '../assets/song2.mp3';
-import picLabel from '../assets/pic4.png'; 
-import { galleryData } from '../data/galleryData';
+import { useGalleryContext } from '../context/GalleryContext';
 
 gsap.registerPlugin(ScrollTrigger);
 
 const RoomTwo = () => {
+  const { gallery } = useGalleryContext();
   const containerRef = useRef(null);
   const audioRef = useRef(null);
   const [isPlaying, setIsPlaying] = useState(false);
+
+  // Helper: extract YouTube video ID from URL
+  const getYouTubeId = (url) => {
+    if (!url) return null;
+    const match = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/)|youtu\.be\/)([\w-]{11})/);
+    return match ? match[1] : null;
+  };
+
+  const songUrl = gallery.room_two_song_url || '';
+  const youtubeId = getYouTubeId(songUrl);
+  const isDirectAudio = songUrl && !youtubeId && (songUrl.endsWith('.mp3') || songUrl.endsWith('.ogg'));
 
   const togglePlay = () => {
     if (isPlaying) {
@@ -156,51 +166,63 @@ const RoomTwo = () => {
              <Music size={14} /> Room 02
           </h3>
           <h2 className="playlist-text text-4xl md:text-6xl font-heading text-text-main mb-6 relative inline-block">
-             <span className="relative z-10 font-bold">{galleryData.roomTwoTitle}</span>
+             <span className="relative z-10 font-bold">{gallery.room_two_title}</span>
              <span className="absolute -bottom-2 left-0 w-1/3 h-3 bg-primary-pink/50 -z-10 rounded-full"></span>
           </h2>
           <p className="playlist-text text-secondary-text leading-relaxed font-body text-lg mb-10 max-w-lg mx-auto md:mx-0">
-            {galleryData.roomTwoText}
+            {gallery.room_two_text}
           </p>
 
           <div className="playlist-text bg-white/60 backdrop-blur-md p-6 md:p-8 rounded-3xl border border-primary-pink/30 shadow-[0_10px_40px_rgba(255,182,193,0.4)] w-full max-w-md mx-auto md:mx-0 relative group">
-             
-             {/* Glowing back for music player */}
              <div className="absolute inset-0 bg-primary-pink/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-3xl pointer-events-none"></div>
 
-             <div className="flex items-center gap-5 mb-6 relative z-10">
-                <div className={`w-16 h-16 bg-accent/10 rounded-xl flex items-center justify-center text-accent shadow-inner transition-transform duration-500 ${isPlaying ? 'scale-105 bg-accent/20' : ''}`}>
-                   <Disc size={32} className={isPlaying ? 'animate-[spin_3s_linear_infinite]' : ''} />
-                </div>
-                <div className="text-left flex-1 overflow-hidden">
-                   <h4 className="font-heading text-xl text-text-main font-bold truncate">The Song</h4>
-                   <p className="font-body text-sm text-accent font-medium mt-1 truncate">
-                     {isPlaying ? 'Now Playing...' : 'Press Play'}
-                   </p>
-                </div>
-             </div>
-             
-             {/* Audio Visualizer Waves (Fake) */}
-             <div className="flex items-end gap-1.5 h-12 mb-8 justify-center md:justify-start px-2 relative z-10 w-full overflow-hidden">
-                {[...Array(24)].map((_, i) => (
-                  <div 
-                    key={i} 
-                    className="audio-bar w-2 bg-accent/60 rounded-t-sm transition-all duration-75"
-                    style={{ height: '20%' }}
-                  ></div>
-                ))}
-             </div>
-
-             <audio ref={audioRef} src={song2} loop />
-
-             <div className="flex items-center justify-center gap-6 relative z-10">
-                <button 
-                  onClick={togglePlay}
-                  className="w-16 h-16 bg-accent hover:bg-accent/90 text-white rounded-full flex items-center justify-center shadow-[0_10px_20px_rgba(255,105,180,0.4)] transition-all hover:scale-105 hover:-translate-y-1 active:scale-95"
-                >
-                  {isPlaying ? <Pause size={28} fill="currentColor" /> : <Play size={28} fill="currentColor" className="ml-1.5" />}
-                </button>
-             </div>
+             {/* YouTube Embed */}
+             {youtubeId ? (
+               <div className="relative w-full rounded-2xl overflow-hidden" style={{ paddingBottom: '56.25%' }}>
+                 <iframe
+                   className="absolute inset-0 w-full h-full"
+                   src={`https://www.youtube.com/embed/${youtubeId}?rel=0&modestbranding=1`}
+                   title="Gallery Soundtrack"
+                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                   allowFullScreen
+                 />
+               </div>
+             ) : isDirectAudio ? (
+               /* Direct Audio Player */
+               <>
+                 <div className="flex items-center gap-5 mb-6 relative z-10">
+                    <div className={`w-16 h-16 bg-accent/10 rounded-xl flex items-center justify-center text-accent shadow-inner transition-transform duration-500 ${isPlaying ? 'scale-105 bg-accent/20' : ''}`}>
+                       <Disc size={32} className={isPlaying ? 'animate-[spin_3s_linear_infinite]' : ''} />
+                    </div>
+                    <div className="text-left flex-1 overflow-hidden">
+                       <h4 className="font-heading text-xl text-text-main font-bold truncate">The Song</h4>
+                       <p className="font-body text-sm text-accent font-medium mt-1 truncate">
+                         {isPlaying ? 'Now Playing...' : 'Press Play'}
+                       </p>
+                    </div>
+                 </div>
+                 <div className="flex items-end gap-1.5 h-12 mb-8 justify-center md:justify-start px-2 relative z-10 w-full overflow-hidden">
+                    {[...Array(24)].map((_, i) => (
+                      <div key={i} className="audio-bar w-2 bg-accent/60 rounded-t-sm transition-all duration-75" style={{ height: '20%' }}></div>
+                    ))}
+                 </div>
+                 <audio ref={audioRef} src={songUrl} loop />
+                 <div className="flex items-center justify-center gap-6 relative z-10">
+                    <button 
+                      onClick={togglePlay}
+                      className="w-16 h-16 bg-accent hover:bg-accent/90 text-white rounded-full flex items-center justify-center shadow-[0_10px_20px_rgba(255,105,180,0.4)] transition-all hover:scale-105 hover:-translate-y-1 active:scale-95"
+                    >
+                      {isPlaying ? <Pause size={28} fill="currentColor" /> : <Play size={28} fill="currentColor" className="ml-1.5" />}
+                    </button>
+                 </div>
+               </>
+             ) : (
+               /* No song added */
+               <div className="flex flex-col items-center justify-center py-8 text-center">
+                 <Music size={40} className="text-accent/40 mb-3" />
+                 <p className="text-secondary-text text-sm">Tiada lagu ditambah</p>
+               </div>
+             )}
           </div>
         </div>
 
