@@ -1,9 +1,9 @@
 import { useState, useEffect } from 'react';
-import { getGalleryById } from '../lib/supabase';
+import { getGalleryById, incrementViewCount } from '../lib/supabase'; // same import — Firebase underneath
 import { DEMO_GALLERY } from '../data/galleryData';
 
 /**
- * Custom hook untuk fetch gallery data dari Supabase
+ * Custom hook untuk fetch gallery data dari Firebase
  * @param {string} id - Gallery ID dari URL params
  * @returns {{ gallery, loading, error }}
  */
@@ -18,25 +18,27 @@ export function useGallery(id) {
       return;
     }
 
-    // Kalau demo mode, guna default data
+    // Demo mode — guna default data
     if (id === 'demo') {
       setGallery(DEMO_GALLERY);
       setLoading(false);
       return;
     }
 
-    // Fetch dari Supabase
+    // Fetch dari Firebase
     async function fetchGallery() {
       setLoading(true);
       setError(null);
 
       const { data, error: fetchError } = await getGalleryById(id);
 
-      if (fetchError) {
+      if (fetchError || !data) {
         setError('Gallery tidak dijumpai. Sila semak link anda.');
         setGallery(null);
       } else {
         setGallery(data);
+        // Tambah view count (non-blocking)
+        incrementViewCount(id);
       }
 
       setLoading(false);
